@@ -123,3 +123,76 @@ loginForm.addEventListener("submit", async (event) => {
     }
 
 });
+
+
+// ==========================================
+// SMARTSTOCK FORGOT PASSWORD
+// ==========================================
+
+const forgotPasswordButton =
+    document.getElementById("forgot-password-button");
+
+forgotPasswordButton.addEventListener(
+    "click",
+    async () => {
+
+        const emailInput =
+            document.querySelector('input[type="email"]');
+
+        const email = emailInput.value.trim();
+
+        const message =
+            document.getElementById("login-message");
+
+        if (!email || !emailInput.checkValidity()) {
+            message.textContent =
+                "Please enter a valid email address first.";
+
+            emailInput.focus();
+            return;
+        }
+
+        forgotPasswordButton.disabled = true;
+        forgotPasswordButton.textContent =
+            "Sending recovery email...";
+
+        try {
+
+            const { error } =
+                await supabase.auth.resetPasswordForEmail(
+                    email,
+                    {
+                        redirectTo:
+                            "https://smartstock-8wk.pages.dev/reset-password.html"
+                    }
+                );
+
+            if (error) {
+                throw error;
+            }
+
+            message.textContent =
+                "If your account exists, a password " +
+                "recovery link will be sent to your email.";
+
+            message.style.color = "#15803d";
+
+        } catch (error) {
+
+            message.textContent =
+                "Unable to send recovery email. " +
+                "Please try again later.";
+
+            message.style.color = "#dc2626";
+
+        } finally {
+
+            forgotPasswordButton.disabled = false;
+            forgotPasswordButton.textContent =
+                "Forgot password?";
+
+        }
+
+    }
+);
+
