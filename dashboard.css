@@ -1,0 +1,276 @@
+
+/* ==========================================
+   SMARTSTOCK DASHBOARD
+   Version 1.0
+   ========================================== */
+
+/* Keep unauthorized content hidden */
+
+[hidden] {
+    display: none !important;
+}
+
+/* Dashboard header */
+
+.dashboard-header {
+    background: var(--primary);
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.dashboard-header h1 {
+    font-size: 22px;
+    margin: 0;
+}
+
+#logout-button {
+    width: auto;
+    min-height: 40px;
+    padding: 8px 16px;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+#logout-button:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* Main dashboard layout */
+
+.dashboard-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.welcome-section {
+    margin-bottom: 24px;
+}
+
+.welcome-section h2 {
+    font-size: 26px;
+    margin-bottom: 6px;
+}
+
+.welcome-section p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Inventory session */
+
+.session-card {
+    background: var(--surface);
+    padding: 20px;
+    border-radius: 14px;
+    border-left: 4px solid var(--primary);
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.session-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 0 8px;
+}
+
+.session-card h3 {
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+#session-status {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-open {
+    color: var(--success);
+}
+
+.status-closed {
+    color: var(--muted);
+}
+
+/* Inventory statistics */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: var(--surface);
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.stat-card span {
+    font-size: 26px;
+}
+
+.stat-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 12px 0 8px;
+}
+
+.stat-card h3 {
+    font-size: 23px;
+    margin: 0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* Barcode scanner button */
+
+.scan-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 150px;
+    padding: 24px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+.scan-button span {
+    font-size: 42px;
+    line-height: 1;
+}
+
+.scan-button strong {
+    font-size: 22px;
+}
+
+.scan-button small {
+    font-size: 14px;
+    font-weight: 400;
+    color: #e0f2fe;
+}
+
+/* Dashboard menu */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.menu-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 120px;
+    padding: 20px 12px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    font-size: 15px;
+}
+
+.menu-card span {
+    font-size: 28px;
+}
+
+.menu-card:hover:not(:disabled) {
+    background: #e0f2fe;
+    border-color: var(--primary);
+}
+
+.menu-card:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Dashboard messages */
+
+#dashboard-message {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 20px;
+    line-height: 1.5;
+}
+
+#loading-message {
+    color: var(--muted);
+    font-size: 16px;
+    text-align: center;
+}
+
+/* Tablet layout */
+
+@media (max-width: 900px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    .dashboard-header {
+        padding: 14px 16px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 20px;
+    }
+
+    .dashboard-container {
+        padding: 16px;
+    }
+
+    .welcome-section h2 {
+        font-size: 23px;
+    }
+
+    .stats-grid {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-card h3 {
+        font-size: 19px;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .menu-card {
+        min-height: 105px;
+        font-size: 14px;
+    }
+
+    .scan-button {
+        min-height: 135px;
+    }
+
+}
