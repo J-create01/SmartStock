@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0369a1">
+
+    <title>SmartStock | Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <main id="loading-screen" class="login-container">
+        <p id="loading-message">
+            Verifying your account...
+        </p>
+    </main>
+
+    <div id="dashboard" hidden>
+
+        <header class="dashboard-header">
+
+            <h1>📦 SmartStock</h1>
+
+            <button id="logout-button">
+                Sign out
+            </button>
+
+        </header>
+
+        <main class="dashboard-container">
+
+            <!-- Employee information -->
+
+            <section class="welcome-section">
+
+                <h2 id="welcome-name">
+                    Welcome!
+                </h2>
+
+                <p id="employee-role"></p>
+
+            </section>
+
+            <!-- Active inventory session -->
+
+            <section class="session-card">
+
+                <p>Active inventory session</p>
+
+                <h3 id="session-name">
+                    Loading...
+                </h3>
+
+                <span id="session-status"></span>
+
+            </section>
+
+            <!-- Inventory statistics -->
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <span>📦</span>
+                    <p>Registered products</p>
+                    <h3 id="total-products">—</h3>
+                </article>
+
+                <article class="stat-card">
+                    <span>📋</span>
+                    <p>Products counted</p>
+                    <h3 id="counted-products">—</h3>
+                </article>
+
+                <article class="stat-card">
+                    <span>💰</span>
+                    <p>Inventory cost</p>
+                    <h3 id="inventory-cost">—</h3>
+                </article>
+
+                <article class="stat-card">
+                    <span>📈</span>
+                    <p>Retail value</p>
+                    <h3 id="retail-value">—</h3>
+                </article>
+
+            </section>
+
+            <!-- Barcode scanning -->
+
+            <button id="scan-button"
+                    class="scan-button" disabled>
+
+                <span>▥</span>
+
+                <strong>Scan Barcode</strong>
+
+                <small>Start counting inventory</small>
+
+            </button>
+
+            <!-- Inventory management menu -->
+
+            <section class="menu-grid">
+
+                <button id="search-button"
+                        class="menu-card" disabled>
+                    <span>🔍</span>
+                    Search products
+                </button>
+
+                <button id="add-product-button"
+                        class="menu-card" disabled>
+                    <span>➕</span>
+                    Add product
+                </button>
+
+                <button id="records-button"
+                        class="menu-card" disabled>
+                    <span>📋</span>
+                    Inventory records
+                </button>
+
+                <button id="export-button"
+                        class="menu-card" disabled>
+                    <span>📊</span>
+                    Export Excel
+                </button>
+
+                <button id="history-button"
+                        class="menu-card" disabled>
+                    <span>🕒</span>
+                    Price history
+                </button>
+
+                <button id="employees-button"
+                        class="menu-card" hidden disabled>
+                    <span>👥</span>
+                    Manage employees
+                </button>
+
+            </section>
+
+            <p id="dashboard-message"
+               role="status"></p>
+
+            <footer>
+                SmartStock © 2026
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script type="module"
+            src="dashboard.js"></script>
+
+</body>
+</html>
